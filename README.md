@@ -21,6 +21,7 @@
 ### 👨‍💻 About Me
 
 * 🔭 Main Project: **Faujiniwas** — Zero-Brokerage Housing for Indian Armed Forces
+* 📡 Research: **NVIDIA 6G Lab** — Independent CPU-only MIMO-OFDM PHY simulation & Sionna cross-validation
 * 🎓 Pursuing: **Electrical & Electronics Engineering (EEE)** @ **Galgotias College of Engineering and Technology (GCET)**
 * 🌱 Exploring: **Embedded Systems, Cybersecurity & Local LLM Deployments** (Ollama + Termux)
 * ⚙️ Operating Systems: **Garuda Linux** & **BlackArch**
