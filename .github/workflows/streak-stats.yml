@@ -61,5 +61,8 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "chore(streak): update streak stats [skip ci]"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase && git push && break
+              sleep 5
+            done
           fi

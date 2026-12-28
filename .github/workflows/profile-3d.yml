@@ -39,5 +39,8 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "chore(3d-contrib): update 3d contribution graphs [skip ci]"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase && git push && break
+              sleep 5
+            done
           fi
