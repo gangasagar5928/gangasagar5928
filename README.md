@@ -7,6 +7,8 @@
 </a>
 
 <p align="center">
+  <a href="https://gangasagar-portfolio.web.app/"><img src="https://img.shields.io/badge/3D_Cosmos_Portfolio-00E5FF?style=for-the-badge&logo=googlechrome&logoColor=black" /></a>
+  <a href="https://gangasagar5928.github.io/"><img src="https://img.shields.io/badge/Video_Portfolio-FF334B?style=for-the-badge&logo=githubpages&logoColor=white" /></a>
   <a href="https://github.com/gangasagar5928"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
   <a href="https://linkedin.com/in/gangasagar5928"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="mailto:singhamankumar.5928@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
@@ -20,6 +22,7 @@
 
 ### 👨‍💻 About Me
 
+* 🌐 Portfolios: [**Cosmos 3D Portfolio**](https://gangasagar-portfolio.web.app/) · [**Interactive Video Portfolio**](https://gangasagar5928.github.io/)
 * 🔭 Main Project: **Faujiniwas** — Zero-Brokerage Housing for Indian Armed Forces
 * 📡 Research: **NVIDIA 6G Lab** — Independent CPU-only MIMO-OFDM PHY simulation & Sionna cross-validation
 * 🎓 Pursuing: **Electrical & Electronics Engineering (EEE)** @ **Galgotias College of Engineering and Technology (GCET)**
