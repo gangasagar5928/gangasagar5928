@@ -15,7 +15,7 @@ on:
       - 'README.md'
 
 concurrency:
-  group: main-widgets-lock
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -67,7 +67,7 @@ jobs:
           else
             git commit -m "chore(streak): update streak stats [skip ci]"
             pushed=0
-            for i in 1 2 3; do
+            for i in 1 2 3 4 5; do
               if git pull --rebase && git push; then
                 pushed=1
                 break
