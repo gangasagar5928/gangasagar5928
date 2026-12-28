@@ -2,7 +2,8 @@ name: GitHub-Streak-Stats
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "5 19 * * *"
+    - cron: "5 7 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -12,6 +13,10 @@ on:
       - 'profile-3d-contrib/**'
       - 'profile/**'
       - 'README.md'
+
+concurrency:
+  group: main-widgets-lock
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -45,9 +50,9 @@ jobs:
           except Exception:
               old_val = 0
 
-          if new_val < old_val:
+          if not new_m or new_val < old_val:
               print(f'Preventing regression: new streak ({new_val}) < saved streak ({old_val})')
-              subprocess.run(['git', 'checkout', 'profile/streak.svg'])
+              subprocess.run(['git', 'checkout', 'profile/streak.svg'], check=True)
           else:
               print(f'Streak valid: {new_val} >= {old_val}')
           "
@@ -61,8 +66,14 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "chore(streak): update streak stats [skip ci]"
+            pushed=0
             for i in 1 2 3; do
-              git pull --rebase && git push && break
+              if git pull --rebase && git push; then
+                pushed=1
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
               sleep 5
             done
+            [ "$pushed" -eq 1 ] || exit 1
           fi

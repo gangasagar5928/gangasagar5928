@@ -2,11 +2,20 @@
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "55 18 * * *"
+    - cron: "55 6 * * *"
   workflow_dispatch:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'profile-summary-card-output/**'
+      - 'profile-3d-contrib/**'
+      - 'profile/**'
+
+concurrency:
+  group: snake-output-lock
+  cancel-in-progress: false
 
 permissions:
   contents: write

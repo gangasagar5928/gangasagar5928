@@ -2,7 +2,8 @@ name: GitHub-Profile-Summary-Cards
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "45 18 * * *"
+    - cron: "45 6 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -12,6 +13,10 @@ on:
       - 'profile-3d-contrib/**'
       - 'profile/**'
       - 'README.md'
+
+concurrency:
+  group: main-widgets-lock
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -46,8 +51,14 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "chore(summary-cards): update profile summary cards [skip ci]"
+            pushed=0
             for i in 1 2 3; do
-              git pull --rebase && git push && break
+              if git pull --rebase && git push; then
+                pushed=1
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
               sleep 5
             done
+            [ "$pushed" -eq 1 ] || exit 1
           fi
