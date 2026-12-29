@@ -25,7 +25,7 @@
   <rect x="14" y="14" width="450" height="194" rx="10" fill="#141321" stroke="#FE428E" stroke-opacity="0.35" stroke-width="1"/>
   <circle cx="32" cy="34" r="4.5" fill="#FE428E" class="live-dot"/>
   <text x="45" y="38" class="mono" font-size="11.5" font-weight="700" fill="#FE428E" letter-spacing="0.8">LIVE TELEMETRY</text>
-  <text x="444" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B">29 Dec 2026 · 05:45 IST</text>
+  <text x="444" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B">29 Dec 2026 · 05:54 IST</text>
 
   <!-- 4 Metric Boxes -->
   <g transform="translate(30, 56)">
@@ -49,9 +49,9 @@
   <!-- Repo Language Mix Bar -->
   <text x="34" y="147" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">PRIMARY LANGUAGES ACROSS PUBLIC REPOS</text>
   <g clip-path="url(#langBarClip)">
-    <rect x="34.0" y="158" width="188.3" height="8" fill="#3572A5"/><rect x="222.3" y="158" width="62.8" height="8" fill="#e34c26"/><rect x="285.1" y="158" width="62.8" height="8" fill="#00B4AB"/><rect x="347.8" y="158" width="62.8" height="8" fill="#f1e05a"/><rect x="410.6" y="158" width="31.4" height="8" fill="#3178c6"/>
+    <rect x="34.0" y="158" width="204.0" height="8" fill="#3572A5"/><rect x="238.0" y="158" width="58.3" height="8" fill="#e34c26"/><rect x="296.3" y="158" width="58.3" height="8" fill="#00B4AB"/><rect x="354.6" y="158" width="58.3" height="8" fill="#f1e05a"/><rect x="412.9" y="158" width="29.1" height="8" fill="#3178c6"/>
   </g>
-  <circle cx="38" cy="183" r="3.5" fill="#3572A5"/><text x="46" y="187" class="mono" font-size="10.5" fill="#CBD5E1">Python 46%</text><circle cx="140" cy="183" r="3.5" fill="#e34c26"/><text x="148" y="187" class="mono" font-size="10.5" fill="#CBD5E1">HTML 15%</text><circle cx="242" cy="183" r="3.5" fill="#00B4AB"/><text x="250" y="187" class="mono" font-size="10.5" fill="#CBD5E1">Dart 15%</text><circle cx="344" cy="183" r="3.5" fill="#f1e05a"/><text x="352" y="187" class="mono" font-size="10.5" fill="#CBD5E1">JavaScript 15%</text>
+  <circle cx="38" cy="183" r="3.5" fill="#3572A5"/><text x="46" y="187" class="mono" font-size="10.5" fill="#CBD5E1">Python 50%</text><circle cx="140" cy="183" r="3.5" fill="#e34c26"/><text x="148" y="187" class="mono" font-size="10.5" fill="#CBD5E1">HTML 14%</text><circle cx="242" cy="183" r="3.5" fill="#00B4AB"/><text x="250" y="187" class="mono" font-size="10.5" fill="#CBD5E1">Dart 14%</text><circle cx="344" cy="183" r="3.5" fill="#f1e05a"/><text x="352" y="187" class="mono" font-size="10.5" fill="#CBD5E1">JavaScript 14%</text>
 
   <!-- Right Panel: Active Build Pulse -->
   <rect x="484" y="14" width="462" height="194" rx="10" fill="#141321" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1"/>
