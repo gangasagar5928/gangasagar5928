@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="Aman Kumar Singh - EEE Engineer, Hardware Security, Tactical DSP, On-Device AI">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0c16"/>
+      <stop offset="50%" stop-color="#141321"/>
+      <stop offset="100%" stop-color="#101828"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FE428E" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F8D847" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#A9FEF7"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FE428E" stop-opacity="0.0"/>
+      <stop offset="25%" stop-color="#FE428E" stop-opacity="0.8"/>
+      <stop offset="75%" stop-color="#00E5FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8D847" stop-opacity="0.0"/>
+      <stop offset="35%" stop-color="#F8D847" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#A9FEF7" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#A9FEF7" stop-opacity="0.0"/>
+    </linearGradient>
+    <radialGradient id="glowPink" cx="15%" cy="20%" r="45%">
+      <stop offset="0%" stop-color="#FE428E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FE428E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="85%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#A9FEF7" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="956" height="236" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, ui-monospace, monospace; }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.82); }
+    }
+    @keyframes dashFlow {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -160; }
+    }
+    @keyframes scanGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+    .led { transform-box: fill-box; transform-origin: center; animation: pulseDot 2s ease-in-out infinite; }
+    .signal-trace { stroke-dasharray: 14 6 4 6; animation: dashFlow 5s linear infinite; }
+    .hud-pulse { animation: scanGlow 3.2s ease-in-out infinite; }
+  </style>
+
+  <!-- Main Card Background -->
+  <g clip-path="url(#cardClip)">
+    <rect x="2" y="2" width="956" height="236" rx="14" fill="url(#bgGrad)"/>
+    <rect x="2" y="2" width="956" height="236" fill="url(#grid)"/>
+    <rect x="2" y="2" width="956" height="236" fill="url(#glowPink)"/>
+    <rect x="2" y="2" width="956" height="236" fill="url(#glowCyan)"/>
+
+    <!-- Subtle Decorative Circuit Traces -->
+    <path d="M 40 28 L 120 28 L 136 44 L 220 44" fill="none" stroke="#FE428E" stroke-opacity="0.22" stroke-width="1.2"/>
+    <circle cx="220" cy="44" r="2.5" fill="#FE428E" fill-opacity="0.45"/>
+    <path d="M 550 28 L 620 28 L 638 46" fill="none" stroke="#00E5FF" stroke-opacity="0.2" stroke-width="1.2"/>
+
+    <!-- Animated DSP / Oscilloscope Waveforms along bottom -->
+    <path d="M 0 198 Q 60 174 120 198 T 240 198 T 360 198 T 480 198 T 600 198 T 720 198 T 840 198 T 960 198"
+          fill="none" stroke="url(#waveGrad2)" stroke-width="1.5" opacity="0.65">
+      <animate attributeName="d" dur="6s" repeatCount="indefinite"
+               values="M 0 198 Q 60 174 120 198 T 240 198 T 360 198 T 480 198 T 600 198 T 720 198 T 840 198 T 960 198;
+                       M 0 198 Q 60 222 120 198 T 240 198 T 360 198 T 480 198 T 600 198 T 720 198 T 840 198 T 960 198;
+                       M 0 198 Q 60 174 120 198 T 240 198 T 360 198 T 480 198 T 600 198 T 720 198 T 840 198 T 960 198"/>
+    </path>
+    <path class="signal-trace"
+          d="M 20 206 C 95 206, 120 182, 170 206 C 220 230, 260 176, 320 206 C 380 236, 420 184, 480 206 C 540 228, 590 178, 650 206 C 710 234, 760 186, 820 206 C 875 224, 910 196, 945 206"
+          fill="none" stroke="url(#waveGrad1)" stroke-width="2"/>
+  </g>
+
+  <!-- Outer Neon Gradient Border -->
+  <rect x="2" y="2" width="956" height="236" rx="14" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+
+  <!-- Corner HUD Brackets -->
+  <path d="M 16 28 L 16 16 L 28 16" fill="none" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M 932 16 L 944 16 L 944 28" fill="none" stroke="#FE428E" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M 16 212 L 16 224 L 28 224" fill="none" stroke="#FE428E" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M 932 224 L 944 224 L 944 212" fill="none" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.7"/>
+
+  <!-- Left Hero Identity -->
+  <g transform="translate(42, 42)">
+    <!-- Status Pill -->
+    <rect x="0" y="0" width="290" height="26" rx="13" fill="#1b1a2e" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="1"/>
+    <circle cx="16" cy="13" r="4.5" fill="#00FF9C" class="led"/>
+    <text x="29" y="17" class="mono" font-size="11" font-weight="600" fill="#A9FEF7" letter-spacing="0.8">ONLINE // BUILDING FAIL-CLOSED SYSTEMS</text>
+
+    <!-- Main Name -->
+    <text x="0" y="72" class="sans" font-size="38" font-weight="800" fill="url(#titleGrad)" letter-spacing="0.8">AMAN KUMAR SINGH</text>
+
+    <!-- Role Line -->
+    <text x="0" y="102" class="sans" font-size="15.5" font-weight="600" fill="#E2E8F0">
+      EEE Engineer <tspan fill="#FE428E">·</tspan> Hardware Security <tspan fill="#00E5FF">·</tspan> Tactical DSP <tspan fill="#F8D847">·</tspan> On-Device AI
+    </text>
+
+    <!-- Metadata Pills -->
+    <g transform="translate(0, 120)">
+      <rect x="0" y="0" width="128" height="24" rx="6" fill="#1f1d36" stroke="#FE428E" stroke-opacity="0.45"/>
+      <text x="64" y="16" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#FE428E">@gangasagar5928</text>
+
+      <rect x="138" y="0" width="126" height="24" rx="6" fill="#1a2234" stroke="#00E5FF" stroke-opacity="0.45"/>
+      <text x="201" y="16" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#A9FEF7">GCET • B.Tech EEE</text>
+
+      <rect x="274" y="0" width="144" height="24" rx="6" fill="#23201b" stroke="#F8D847" stroke-opacity="0.45"/>
+      <text x="346" y="16" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#F8D847">4 Patents Drafted</text>
+    </g>
+  </g>
+
+  <!-- Right HUD Telemetry Box -->
+  <g transform="translate(612, 34)">
+    <rect x="0" y="0" width="308" height="148" rx="10" fill="#0d0e1a" fill-opacity="0.88" stroke="#2d2b4e" stroke-width="1.2"/>
+    <rect x="0" y="0" width="308" height="26" rx="10" fill="#18172d"/>
+    <rect x="0" y="16" width="308" height="10" fill="#18172d"/>
+    <circle cx="16" cy="13" r="4" fill="#FE428E"/>
+    <circle cx="30" cy="13" r="4" fill="#F8D847"/>
+    <circle cx="44" cy="13" r="4" fill="#00FF9C"/>
+    <text x="166" y="17" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">sys_profile.cfg — zsh</text>
+
+    <text x="16" y="48" class="mono" font-size="11.5" fill="#FE428E">founder   <tspan fill="#94A3B8">:</tspan> <tspan fill="#F8FAFC">Fauji Niwas &amp; ScrapMandi</tspan></text>
+    <text x="16" y="69" class="mono" font-size="11.5" fill="#00E5FF">hardware  <tspan fill="#94A3B8">:</tspan> <tspan fill="#F8FAFC">ESP32 · STM32 · ATECC608A</tspan></text>
+    <text x="16" y="90" class="mono" font-size="11.5" fill="#F8D847">edge_ai   <tspan fill="#94A3B8">:</tspan> <tspan fill="#F8FAFC">llama.cpp · RadZero · Sionna</tspan></text>
+    <text x="16" y="111" class="mono" font-size="11.5" fill="#A9FEF7">os_stack  <tspan fill="#94A3B8">:</tspan> <tspan fill="#F8FAFC">Garuda · BlackArch · Win11</tspan></text>
+    <text x="16" y="132" class="mono" font-size="11.5" fill="#00FF9C">status    <tspan fill="#94A3B8">:</tspan> <tspan fill="#E2E8F0">NCC Air Wing 'AYE'</tspan><tspan fill="#00E5FF" class="hud-pulse"> _</tspan></text>
+  </g>
+</svg>

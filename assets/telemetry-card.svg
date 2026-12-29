@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 222" width="960" height="222" role="img" aria-label="Live GitHub Engineering Telemetry for gangasagar5928">
+  <defs>
+    <linearGradient id="telBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11101d"/>
+      <stop offset="100%" stop-color="#161527"/>
+    </linearGradient>
+    <clipPath id="langBarClip">
+      <rect x="34" y="158" width="408" height="8" rx="4"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; }
+    @keyframes blinkLive {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .live-dot { animation: blinkLive 1.8s ease-in-out infinite; }
+  </style>
+
+  <!-- Outer Container -->
+  <rect x="2" y="2" width="956" height="218" rx="14" fill="url(#telBg)" stroke="#2b294a" stroke-width="1.2"/>
+
+  <!-- Left Panel: Live Telemetry -->
+  <rect x="14" y="14" width="450" height="194" rx="10" fill="#141321" stroke="#FE428E" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="32" cy="34" r="4.5" fill="#FE428E" class="live-dot"/>
+  <text x="45" y="38" class="mono" font-size="11.5" font-weight="700" fill="#FE428E" letter-spacing="0.8">LIVE TELEMETRY</text>
+  <text x="444" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B">29 Dec 2026 · 05:45 IST</text>
+
+  <!-- 4 Metric Boxes -->
+  <g transform="translate(30, 56)">
+    <rect x="0" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
+    <text x="49" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#FE428E">2,558</text>
+    <text x="49" y="50" text-anchor="middle" class="sans" font-size="10.5" fill="#A9FEF7">Contributions</text>
+
+    <rect x="106" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
+    <text x="155" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#F8D847">282d</text>
+    <text x="155" y="50" text-anchor="middle" class="sans" font-size="10.5" fill="#A9FEF7">Day Streak</text>
+
+    <rect x="212" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
+    <text x="261" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#00E5FF">17</text>
+    <text x="261" y="50" text-anchor="middle" class="sans" font-size="10.5" fill="#A9FEF7">Public Repos</text>
+
+    <rect x="318" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
+    <text x="367" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#00FF9C">18</text>
+    <text x="367" y="50" text-anchor="middle" class="sans" font-size="10.5" fill="#A9FEF7">Total Stars</text>
+  </g>
+
+  <!-- Repo Language Mix Bar -->
+  <text x="34" y="147" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">PRIMARY LANGUAGES ACROSS PUBLIC REPOS</text>
+  <g clip-path="url(#langBarClip)">
+    <rect x="34.0" y="158" width="188.3" height="8" fill="#3572A5"/><rect x="222.3" y="158" width="62.8" height="8" fill="#e34c26"/><rect x="285.1" y="158" width="62.8" height="8" fill="#00B4AB"/><rect x="347.8" y="158" width="62.8" height="8" fill="#f1e05a"/><rect x="410.6" y="158" width="31.4" height="8" fill="#3178c6"/>
+  </g>
+  <circle cx="38" cy="183" r="3.5" fill="#3572A5"/><text x="46" y="187" class="mono" font-size="10.5" fill="#CBD5E1">Python 46%</text><circle cx="140" cy="183" r="3.5" fill="#e34c26"/><text x="148" y="187" class="mono" font-size="10.5" fill="#CBD5E1">HTML 15%</text><circle cx="242" cy="183" r="3.5" fill="#00B4AB"/><text x="250" y="187" class="mono" font-size="10.5" fill="#CBD5E1">Dart 15%</text><circle cx="344" cy="183" r="3.5" fill="#f1e05a"/><text x="352" y="187" class="mono" font-size="10.5" fill="#CBD5E1">JavaScript 15%</text>
+
+  <!-- Right Panel: Active Build Pulse -->
+  <rect x="484" y="14" width="462" height="194" rx="10" fill="#141321" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="504" cy="34" r="4.5" fill="#00E5FF" class="live-dot"/>
+  <text x="517" y="38" class="mono" font-size="11.5" font-weight="700" fill="#00E5FF" letter-spacing="0.8">RECENT BUILD PULSE</text>
+  <text x="928" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B">github.com/gangasagar5928</text>
+  
+    <g transform="translate(504, 58)">
+      <rect x="0" y="0" width="424" height="32" rx="7" fill="#18172b" stroke="#2a2847" stroke-width="1"/>
+      <circle cx="15" cy="16" r="4" fill="#00B4AB"/>
+      <text x="27" y="14" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC">Dharma-Daily</text>
+      <text x="27" y="26" class="sans" font-size="10" fill="#94A3B8">Offline Vedic Panchang &amp; 360KB+ scriptural reader</text>
+      <rect x="358" y="7" width="56" height="18" rx="5" fill="#121122" stroke="#00B4AB" stroke-opacity="0.45"/>
+      <text x="386" y="19" text-anchor="middle" class="mono" font-size="9.5" fill="#A9FEF7">28 Dec</text>
+    </g>
+    <g transform="translate(504, 96)">
+      <rect x="0" y="0" width="424" height="32" rx="7" fill="#18172b" stroke="#2a2847" stroke-width="1"/>
+      <circle cx="15" cy="16" r="4" fill="#e34c26"/>
+      <text x="27" y="14" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC">faujiniwas</text>
+      <text x="27" y="26" class="sans" font-size="10" fill="#94A3B8">Defence housing &amp; relocation PWA (React 19 / Flutter)</text>
+      <rect x="358" y="7" width="56" height="18" rx="5" fill="#121122" stroke="#e34c26" stroke-opacity="0.45"/>
+      <text x="386" y="19" text-anchor="middle" class="mono" font-size="9.5" fill="#A9FEF7">23 Dec</text>
+    </g>
+    <g transform="translate(504, 134)">
+      <rect x="0" y="0" width="424" height="32" rx="7" fill="#18172b" stroke="#2a2847" stroke-width="1"/>
+      <circle cx="15" cy="16" r="4" fill="#3178c6"/>
+      <text x="27" y="14" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC">scriptus-pr-club</text>
+      <text x="27" y="26" class="sans" font-size="10" fill="#94A3B8">GCET PR Club site &amp; showcase (Next.js 14 / CF Workers)</text>
+      <rect x="358" y="7" width="56" height="18" rx="5" fill="#121122" stroke="#3178c6" stroke-opacity="0.45"/>
+      <text x="386" y="19" text-anchor="middle" class="mono" font-size="9.5" fill="#A9FEF7">22 Dec</text>
+    </g>
+    <g transform="translate(504, 172)">
+      <rect x="0" y="0" width="424" height="32" rx="7" fill="#18172b" stroke="#2a2847" stroke-width="1"/>
+      <circle cx="15" cy="16" r="4" fill="#3572A5"/>
+      <text x="27" y="14" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC">Campus_Mate-AI</text>
+      <text x="27" y="26" class="sans" font-size="10" fill="#94A3B8">Fetch.ai uAgents academic &amp; placement twin</text>
+      <rect x="358" y="7" width="56" height="18" rx="5" fill="#121122" stroke="#3572A5" stroke-opacity="0.45"/>
+      <text x="386" y="19" text-anchor="middle" class="mono" font-size="9.5" fill="#A9FEF7">22 Dec</text>
+    </g>
+</svg>
