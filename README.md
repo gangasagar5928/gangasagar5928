@@ -7,7 +7,7 @@
 <br /><br />
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=900&color=00E5FF&center=true&vCenter=true&width=820&lines=Fail-Closed+Hardware+Security+%7C+VOUCH+%26+BioTrust-Pulse;RadZero+(ZOG-AI)+%7C+Sub-ms+Spacecraft+AI+SEU+Recovery;Fauji+Niwas+%26+ScrapMandi+%7C+Deployed+Production+Platforms;NIRDHVANI+%26+VARUNA-SDS+%7C+Tactical+DSP+%26+Subsea+Sonar;Eloqui+%26+Dharma+Daily+%7C+100%25+Offline+On-Device+Mobile+AI;NVIDIA+6G+Lab+%7C+CPU-Only+MIMO-OFDM+PHY+%26+Sionna+Validation" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=900&color=00E5FF&center=true&vCenter=true&width=840&lines=Fail-Closed+Hardware+Security+%7C+VOUCH+%26+BioTrust-Pulse;RadZero+(ZOG-AI)+%7C+Sub-ms+Spacecraft+AI+SEU+Recovery;FrostCapsule+%7C+Kotlin+Android+Sound+Capsule+%26+AGSL+Shaders;Fauji+Niwas+%26+ScrapMandi+%7C+Deployed+Production+Platforms;NIRDHVANI+%26+VARUNA-SDS+%7C+Tactical+DSP+%26+Subsea+Sonar;Eloqui+%26+Dharma+Daily+%7C+100%25+Offline+On-Device+Mobile+AI;NVIDIA+6G+Lab+%7C+CPU-Only+MIMO-OFDM+PHY+%26+Sionna+Validation" alt="Typing SVG" />
 </a>
 
 <p align="center">
@@ -54,7 +54,7 @@
     <td width="46%" valign="top">
       <ul>
         <li>🔐 <strong>Focus:</strong> Hardware-enforced fail-closed interlocks, embedded cryptography &amp; tactical DSP</li>
-        <li>🧠 <strong>Edge AI:</strong> Running local LLMs, Whisper &amp; Piper TTS offline on mobile &amp; spacecraft ADCS runtimes</li>
+        <li>🧠 <strong>Edge AI &amp; Mobile:</strong> Local LLMs (<code>llama.cpp</code>), Kotlin AGSL shaders, Flutter FFI &amp; spacecraft ADCS runtimes</li>
         <li>🐧 <strong>OS Stack:</strong> <strong>Garuda Linux</strong>, <strong>BlackArch</strong> &amp; <strong>Windows 11</strong></li>
         <li>🎭 <strong>Campus:</strong> Member @ <strong>StageX Club</strong> · Web Lead @ <strong>Scriptus PR Club</strong></li>
       </ul>
@@ -64,10 +64,21 @@
 
 ---
 
+### 🔐 Patent-Track & Hardware R&D
+
+<div align="center">
+  <a href="https://gangasagar5928.github.io/about.html">
+    <img src="assets/patents-card.svg" width="100%" alt="Patent-Track and Fail-Closed Hardware R&D Showcase" />
+  </a>
+</div>
+
+---
+
 ### 🚀 Featured Engineering Projects
 
 | Project | Domain &amp; Highlights | Stack | Status |
 |:---|:---|:---|:---:|
+| [**❄️ FrostCapsule**](https://github.com/gangasagar5928/FrostCapsule) | Privacy-first Android Sound Capsule with Snell's Law AGSL crystal frost shaders, zero-poll `MediaSession` &amp; KDE Connect laptop tracking | `Kotlin` `Jetpack Compose` `AGSL` `Room` | ![Android](https://img.shields.io/badge/Android_13%2B-AGSL_Glass-A97BFF?style=flat-square) |
 | [**🏠 Fauji Niwas**](https://github.com/gangasagar5928/faujiniwas) | Zero-brokerage housing &amp; transit network for Indian Armed Forces across 62+ stations with client-side `AES-256-GCM` + `RSA-OAEP` | `React 19` `Vite` `Firebase` `Flutter` | [![Live](https://img.shields.io/badge/Live-Web_App-238636?style=flat-square)](https://faujiniwas.web.app) [![CI](https://img.shields.io/github/actions/workflow/status/gangasagar5928/faujiniwas/ci.yml?label=CI&style=flat-square)](https://github.com/gangasagar5928/faujiniwas/actions/workflows/ci.yml) |
 | [**🛰️ ZOG-AI (RadZero)**](https://github.com/gangasagar5928/ZOG-AI) | Physics-aware fault containment & `<1 ms` CUDA in-situ recovery runtime for spacecraft ADCS AI against radiation bit-flips (`52/52` tests) | `Python` `PyTorch` `CUDA` `Next.js` | [![CI](https://img.shields.io/github/actions/workflow/status/gangasagar5928/ZOG-AI/ci.yml?label=CI&style=flat-square)](https://github.com/gangasagar5928/ZOG-AI/actions/workflows/ci.yml) |
 | [**🪖 NIRDHVANI**](https://github.com/gangasagar5928/NIRDHVANI) | Tactical throat-piezo adaptive noise cancellation for `120 dB+` battlefield comms with NLMS DSP + TinyML (`<4 ms` latency, BOM `< ₹780`) | `ESP32` `STM32` `C/C++` `FreeRTOS` `TinyML` | [![CI](https://img.shields.io/github/actions/workflow/status/gangasagar5928/NIRDHVANI/ci.yml?label=CI&style=flat-square)](https://github.com/gangasagar5928/NIRDHVANI/actions/workflows/ci.yml) |
@@ -80,7 +91,7 @@
 | [**🛰️ SkyGuard AI**](https://github.com/Priyanshu9040/Skyguard-AI) | Real-time anomaly detection &amp; predictive maintenance for Automatic Weather Stations with 5-in-1 hybrid ML + `ESP32/C99` core | `Python 3.12` `FastAPI` `scikit-learn` `C99` | ![Collaborator](https://img.shields.io/badge/Team-Project-00E5FF?style=flat-square) |
 
 <details>
-<summary><strong>🔐 Patent-Track &amp; Private R&amp;D Systems (Click to expand)</strong></summary>
+<summary><strong>🔐 Private R&amp;D Repositories &amp; 6G Lab (Click to expand)</strong></summary>
 
 <br />
 
@@ -113,7 +124,7 @@
 ### 🛠️ Tech Stack &amp; Engineering Arsenal
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=c,cpp,py,dart,flutter,react,ts,js,vite,tailwind,pytorch,fastapi,firebase,linux,bash,git,arch,arduino,vscode" alt="Languages and Frameworks" />
+  <img src="https://skillicons.dev/icons?i=c,cpp,py,dart,flutter,kotlin,androidstudio,react,nextjs,ts,js,vite,tailwind,pytorch,fastapi,firebase,cloudflare,linux,bash,git,arch,arduino,vscode" alt="Languages and Frameworks" />
 </div>
 
 <br />
@@ -127,6 +138,7 @@
   <img src="https://img.shields.io/badge/MATLAB-Simulink-0076A8?style=flat-square" alt="MATLAB" />
   <img src="https://img.shields.io/badge/TinyML-Edge_DSP-76B900?style=flat-square" alt="TinyML" />
   <img src="https://img.shields.io/badge/llama.cpp-Offline_AI-FF9900?style=flat-square" alt="llama.cpp" />
+  <img src="https://img.shields.io/badge/Jetpack_Compose-AGSL_Shaders-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/ATECC608A-ECDSA_P--256-FE428E?style=flat-square" alt="ATECC608A" />
   <img src="https://img.shields.io/badge/AES--256--GCM-RSA--OAEP-8A2BE2?style=flat-square" alt="Cryptography" />
 </p>
@@ -145,6 +157,12 @@
   <a href="https://github.com/DenverCoder1/github-readme-streak-stats">
     <img src="profile/streak.svg" width="98%" alt="GitHub Streak Stats" />
   </a>
+</div>
+
+<br />
+
+<div align="center">
+  <img src="profile-summary-card-output/radical/0-profile-details.svg" width="98%" alt="Profile Summary Details" />
 </div>
 
 <br />

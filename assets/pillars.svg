@@ -51,10 +51,10 @@
     <rect x="0" y="0" width="229" height="138" rx="12" fill="url(#cardBg)" stroke="#A9FEF7" stroke-opacity="0.45" stroke-width="1.2"/>
     <path d="M 12 0 L 217 0" stroke="#A9FEF7" stroke-width="3" stroke-linecap="round"/>
     <circle cx="24" cy="28" r="6" fill="#A9FEF7" fill-opacity="0.22" stroke="#A9FEF7" stroke-width="1.5"/>
-    <text x="40" y="32" class="mono" font-size="11.5" font-weight="700" fill="#A9FEF7" letter-spacing="0.6">PRODUCTION PLATFORMS</text>
+    <text x="40" y="32" class="mono" font-size="11.5" font-weight="700" fill="#A9FEF7" letter-spacing="0.6">PRODUCTION APPS</text>
     <text x="18" y="60" class="sans" font-size="14" font-weight="700" fill="#F8FAFC">Deployed Web &amp; Android</text>
-    <text x="18" y="83" class="mono" font-size="11" fill="#A9FEF7">Flutter · React 19 · Vite</text>
+    <text x="18" y="83" class="mono" font-size="11" fill="#A9FEF7">Kotlin AGSL · Flutter · React</text>
     <text x="18" y="102" class="mono" font-size="11" fill="#CBD5E1">AES-256-GCM · Razorpay</text>
-    <text x="18" y="121" class="mono" font-size="10.5" fill="#94A3B8">Fauji Niwas · ScrapMandi</text>
+    <text x="18" y="121" class="mono" font-size="10.5" fill="#94A3B8">FrostCapsule · Fauji Niwas</text>
   </g>
 </svg>

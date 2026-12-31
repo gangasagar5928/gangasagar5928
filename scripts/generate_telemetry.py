@@ -20,6 +20,7 @@ USERNAME = os.environ.get("GITHUB_ACTOR_OVERRIDE") or os.environ.get("GITHUB_REP
 
 LANG_COLORS = {
     "Python": "#3572A5",
+    "Kotlin": "#A97BFF",
     "Dart": "#00B4AB",
     "C++": "#f34b7d",
     "C": "#555555",
@@ -28,9 +29,12 @@ LANG_COLORS = {
     "HTML": "#e34c26",
     "Jupyter Notebook": "#DA5B0B",
     "Shell": "#89e051",
+    "Rust": "#dea584",
+    "Go": "#00ADD8",
 }
 
 FALLBACK_DESCS = {
+    "FrostCapsule": "Privacy-first Android Sound Capsule (Kotlin / AGSL)",
     "faujiniwas": "Defence housing & relocation PWA (React 19 / Flutter)",
     "ZOG-AI": "Aerospace ADCS radiation fault-tolerance runtime",
     "Dharma-Daily": "Offline Vedic Panchang & 360KB+ scriptural reader",
@@ -48,7 +52,7 @@ FALLBACK_DESCS = {
 
 def parse_streak_svg(path: Path) -> dict[str, str]:
     """Extract total contributions, current streak, and longest streak from streak.svg."""
-    defaults = {"contributions": "2,550+", "current_streak": "280+", "longest_streak": "280+"}
+    defaults = {"contributions": "2,562", "current_streak": "282", "longest_streak": "282"}
     if not path.exists():
         return defaults
     raw = path.read_text(encoding="utf-8", errors="ignore")
@@ -67,6 +71,12 @@ def parse_streak_svg(path: Path) -> dict[str, str]:
     }
 
 
+def parse_int(val: str) -> int:
+    """Convert comma-formatted integer string to int."""
+    digits = re.sub(r"[^\d]", "", val or "")
+    return int(digits) if digits else 0
+
+
 def gh_get(url: str) -> dict | list | None:
     """Fetch JSON from GitHub REST API using GITHUB_TOKEN if set."""
     headers = {
@@ -80,6 +90,27 @@ def gh_get(url: str) -> dict | list | None:
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+        return None
+
+
+def gh_graphql(query: str) -> dict | None:
+    """Query GitHub GraphQL API when token is available."""
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token:
+        return None
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+        "User-Agent": f"{USERNAME}-telemetry-generator",
+    }
+    payload = json.dumps({"query": query}).encode("utf-8")
+    req = urllib.request.Request("https://api.github.com/graphql", data=payload, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data.get("data") if isinstance(data, dict) else None
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
         return None
 
@@ -109,11 +140,29 @@ def build_svg() -> str:
     user_data = gh_get(f"https://api.github.com/users/{USERNAME}") or {}
     repos_data = gh_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=pushed")
 
+    gql_data = gh_graphql(
+        f'query {{ user(login: "{USERNAME}") {{ '
+        "contributionsCollection { contributionCalendar { totalContributions } } "
+        "repositories(privacy: PUBLIC) { totalCount } } }"
+    )
+
+    saved_contribs = parse_int(streak["contributions"])
+    gql_contribs = (
+        gql_data.get("user", {})
+        .get("contributionsCollection", {})
+        .get("contributionCalendar", {})
+        .get("totalContributions", 0)
+        if gql_data
+        else 0
+    )
+    display_contribs = f"{max(saved_contribs, int(gql_contribs or 0)):,}"
+
     if not isinstance(repos_data, list):
         repos_data = []
 
     public_repos = [r for r in repos_data if not r.get("private", False)]
-    repo_count = user_data.get("public_repos") or len(public_repos) or 17
+    gql_repo_count = gql_data.get("user", {}).get("repositories", {}).get("totalCount") if gql_data else None
+    repo_count = gql_repo_count or user_data.get("public_repos") or len(public_repos) or 18
     total_stars = sum(int(r.get("stargazers_count", 0)) for r in public_repos)
 
     # Top languages across non-fork public repos
@@ -137,10 +186,10 @@ def build_svg() -> str:
 
     if not recent_4:
         recent_4 = [
-            {"name": "ZOG-AI", "language": "Python", "pushed_at": "2026-12-22T18:30:00Z", "description": FALLBACK_DESCS["ZOG-AI"]},
-            {"name": "faujiniwas", "language": "HTML", "pushed_at": "2026-12-22T18:30:00Z", "description": FALLBACK_DESCS["faujiniwas"]},
-            {"name": "Campus_Mate-AI", "language": "Python", "pushed_at": "2026-12-22T18:30:00Z", "description": FALLBACK_DESCS["Campus_Mate-AI"]},
-            {"name": "Eloqui", "language": "Dart", "pushed_at": "2026-12-22T18:30:00Z", "description": FALLBACK_DESCS["Eloqui"]},
+            {"name": "FrostCapsule", "language": "Kotlin", "pushed_at": "2026-12-31T07:55:21Z", "description": FALLBACK_DESCS["FrostCapsule"]},
+            {"name": "Dharma-Daily", "language": "Dart", "pushed_at": "2026-12-28T18:47:28Z", "description": FALLBACK_DESCS["Dharma-Daily"]},
+            {"name": "faujiniwas", "language": "HTML", "pushed_at": "2026-12-23T07:01:40Z", "description": FALLBACK_DESCS["faujiniwas"]},
+            {"name": "scriptus-pr-club", "language": "TypeScript", "pushed_at": "2026-12-22T20:46:47Z", "description": FALLBACK_DESCS["scriptus-pr-club"]},
         ]
 
     # Language bar geometry (width = 408px inside left panel)
@@ -229,7 +278,7 @@ def build_svg() -> str:
   <!-- 4 Metric Boxes -->
   <g transform="translate(30, 56)">
     <rect x="0" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
-    <text x="49" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#FE428E">{escape(streak['contributions'])}</text>
+    <text x="49" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#FE428E">{escape(display_contribs)}</text>
     <text x="49" y="50" text-anchor="middle" class="sans" font-size="10.5" fill="#A9FEF7">Contributions</text>
 
     <rect x="106" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
