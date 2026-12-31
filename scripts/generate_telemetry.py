@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate assets/telemetry-card.svg from local streak stats and GitHub API."""
+"""Generate assets/telemetry-card.svg in a clean GitHub-native dark card style."""
 
 from __future__ import annotations
 
@@ -34,17 +34,17 @@ LANG_COLORS = {
 }
 
 FALLBACK_DESCS = {
-    "FrostCapsule": "Privacy-first Android Sound Capsule (Kotlin / AGSL)",
-    "faujiniwas": "Defence housing & relocation PWA (React 19 / Flutter)",
-    "ZOG-AI": "Aerospace ADCS radiation fault-tolerance runtime",
-    "Dharma-Daily": "Offline Vedic Panchang & 360KB+ scriptural reader",
-    "Eloqui": "Offline AI speaking coach via llama.cpp & Whisper",
-    "Campus_Mate-AI": "Fetch.ai uAgents academic & placement twin",
-    "agastya-galvanic-system": "Earthen primary battery & micro-electrolyzer",
-    "NIRDHVANI": "Tactical throat-piezo ANC comms (ESP32 / TinyML)",
+    "FrostCapsule": "Privacy-first Android audio tracker (Kotlin, AGSL, Room)",
+    "faujiniwas": "Zero-brokerage defence housing PWA (React 19, Firebase)",
+    "ZOG-AI": "Spacecraft ADCS radiation fault-tolerance runtime (PyTorch)",
+    "Dharma-Daily": "Offline Vedic Panchang & scriptural reader (Flutter)",
+    "Eloqui": "Offline AI speaking coach via llama.cpp & Whisper (C++ FFI)",
+    "Campus_Mate-AI": "Fetch.ai uAgents academic & placement agent (Python)",
+    "agastya-galvanic-system": "Earthen galvanic primary cell & sub-volt boost converter",
+    "NIRDHVANI": "Throat-piezo tactical ANC comms (ESP32, FreeRTOS, TinyML)",
     "VARUNA-SDS": "Subsea software-defined sonar (STM32 DMA/DAC)",
-    "ScrapMandi": "B2B scrap exchange with Razorpay escrow",
-    "scriptus-pr-club": "GCET PR Club site & showcase (Next.js 14 / CF Workers)",
+    "ScrapMandi": "B2B scrap exchange with Razorpay escrow (React, Firebase)",
+    "scriptus-pr-club": "GCET PR Club web platform (Next.js 14, Cloudflare Workers)",
     "GEI-Portal-Campus-Resource-Event-Management": "GCET campus resource & 21-club event portal",
     "gangasagar5928.github.io": "Personal engineering portfolio & patent index",
 }
@@ -135,7 +135,7 @@ def truncate(text: str, limit: int) -> str:
 
 
 def build_svg() -> str:
-    """Assemble telemetry SVG string."""
+    """Assemble clean GitHub-native dark SVG card."""
     streak = parse_streak_svg(STREAK_SVG)
     user_data = gh_get(f"https://api.github.com/users/{USERNAME}") or {}
     repos_data = gh_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=pushed")
@@ -162,10 +162,9 @@ def build_svg() -> str:
 
     public_repos = [r for r in repos_data if not r.get("private", False)]
     gql_repo_count = gql_data.get("user", {}).get("repositories", {}).get("totalCount") if gql_data else None
-    repo_count = gql_repo_count or user_data.get("public_repos") or len(public_repos) or 18
+    repo_count = gql_repo_count or user_data.get("public_repos") or len(public_repos) or 19
     total_stars = sum(int(r.get("stargazers_count", 0)) for r in public_repos)
 
-    # Top languages across non-fork public repos
     lang_counts: Counter[str] = Counter()
     for r in public_repos:
         if r.get("fork"):
@@ -176,7 +175,6 @@ def build_svg() -> str:
     top_langs = lang_counts.most_common(5)
     total_lang_repos = sum(c for _, c in top_langs) or 1
 
-    # Recent active public project repos (skip profile README repo itself)
     active_repos = [
         r for r in public_repos
         if r.get("name") not in {USERNAME, f"{USERNAME}.github.io"} and not r.get("fork")
@@ -192,10 +190,9 @@ def build_svg() -> str:
             {"name": "scriptus-pr-club", "language": "TypeScript", "pushed_at": "2026-12-22T20:46:47Z", "description": FALLBACK_DESCS["scriptus-pr-club"]},
         ]
 
-    # Language bar geometry (width = 408px inside left panel)
-    bar_x = 34
-    bar_y = 158
-    bar_w = 408
+    bar_x = 24
+    bar_y = 152
+    bar_w = 396
     bar_segments = []
     legend_items = []
     cursor_x = float(bar_x)
@@ -203,109 +200,95 @@ def build_svg() -> str:
         seg_w = (count / total_lang_repos) * bar_w
         if idx == len(top_langs) - 1:
             seg_w = (bar_x + bar_w) - cursor_x
-        color = LANG_COLORS.get(lang, "#A9FEF7")
+        color = LANG_COLORS.get(lang, "#8b949e")
         bar_segments.append(
-            f'<rect x="{cursor_x:.1f}" y="{bar_y}" width="{max(seg_w, 2):.1f}" height="8" fill="{color}"/>'
+            f'<rect x="{cursor_x:.1f}" y="{bar_y}" width="{max(seg_w, 2):.1f}" height="7" fill="{color}"/>'
         )
         cursor_x += seg_w
 
-    lx = 34
+    lx = 24
     for lang, count in top_langs[:4]:
-        color = LANG_COLORS.get(lang, "#A9FEF7")
+        color = LANG_COLORS.get(lang, "#8b949e")
         pct = round((count / total_lang_repos) * 100)
         label = "Jupyter" if lang == "Jupyter Notebook" else lang
         legend_items.append(
-            f'<circle cx="{lx + 4}" cy="183" r="3.5" fill="{color}"/>'
-            f'<text x="{lx + 12}" y="187" class="mono" font-size="10.5" fill="#CBD5E1">{escape(label)} {pct}%</text>'
+            f'<circle cx="{lx + 4}" cy="176" r="3.5" fill="{color}"/>'
+            f'<text x="{lx + 12}" y="180" class="sans" font-size="10.5" fill="#8b949e">{escape(label)} {pct}%</text>'
         )
-        lx += 102
+        lx += 99
 
-    # Recent project rows inside right panel
     repo_rows = []
     for idx, repo in enumerate(recent_4):
-        y = 58 + idx * 38
+        y = 50 + idx * 38
         name = repo.get("name", "project")
         lang = repo.get("language") or "Code"
-        color = LANG_COLORS.get(lang, "#A9FEF7")
+        color = LANG_COLORS.get(lang, "#8b949e")
         pushed = fmt_date(repo.get("pushed_at"))
-        raw_desc = repo.get("description") or FALLBACK_DESCS.get(name, "Engineering & R&D repository")
+        raw_desc = repo.get("description") or FALLBACK_DESCS.get(name, "Engineering repository")
         desc = truncate(raw_desc, 54)
 
         repo_rows.append(
             f"""
-    <g transform="translate(504, {y})">
-      <rect x="0" y="0" width="424" height="32" rx="7" fill="#18172b" stroke="#2a2847" stroke-width="1"/>
-      <circle cx="15" cy="16" r="4" fill="{color}"/>
-      <text x="27" y="14" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC">{escape(truncate(name, 22))}</text>
-      <text x="27" y="26" class="sans" font-size="10" fill="#94A3B8">{escape(desc)}</text>
-      <rect x="358" y="7" width="56" height="18" rx="5" fill="#121122" stroke="{color}" stroke-opacity="0.45"/>
-      <text x="386" y="19" text-anchor="middle" class="mono" font-size="9.5" fill="#A9FEF7">{escape(pushed)}</text>
-    </g>"""
+  <g transform="translate(468, {y})">
+    <rect x="0" y="0" width="468" height="32" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+    <circle cx="14" cy="16" r="4" fill="{color}"/>
+    <text x="26" y="14" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">{escape(truncate(name, 26))}</text>
+    <text x="26" y="26" class="sans" font-size="10" fill="#8b949e">{escape(desc)}</text>
+    <text x="454" y="19" text-anchor="end" class="mono" font-size="10" fill="#8b949e">{escape(pushed)}</text>
+  </g>"""
         )
 
     ist = timezone(timedelta(hours=5, minutes=30))
-    now_ist = datetime.now(ist).strftime("%d %b %Y · %H:%M IST")
+    now_ist = datetime.now(ist).strftime("%d %b %Y")
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 222" width="960" height="222" role="img" aria-label="Live GitHub Engineering Telemetry for {escape(USERNAME)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 212" width="960" height="212" role="img" aria-label="GitHub Activity Summary for {escape(USERNAME)}">
   <defs>
-    <linearGradient id="telBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#11101d"/>
-      <stop offset="100%" stop-color="#161527"/>
-    </linearGradient>
     <clipPath id="langBarClip">
-      <rect x="34" y="158" width="408" height="8" rx="4"/>
+      <rect x="24" y="152" width="396" height="7" rx="3.5"/>
     </clipPath>
   </defs>
   <style>
-    .sans {{ font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }}
-    .mono {{ font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; }}
-    @keyframes blinkLive {{
-      0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.3; }}
-    }}
-    .live-dot {{ animation: blinkLive 1.8s ease-in-out infinite; }}
+    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }}
   </style>
 
-  <!-- Outer Container -->
-  <rect x="2" y="2" width="956" height="218" rx="14" fill="url(#telBg)" stroke="#2b294a" stroke-width="1.2"/>
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="958" height="210" rx="6" fill="#0d1117" stroke="#2e343b" stroke-width="1"/>
 
-  <!-- Left Panel: Live Telemetry -->
-  <rect x="14" y="14" width="450" height="194" rx="10" fill="#141321" stroke="#FE428E" stroke-opacity="0.35" stroke-width="1"/>
-  <circle cx="32" cy="34" r="4.5" fill="#FE428E" class="live-dot"/>
-  <text x="45" y="38" class="mono" font-size="11.5" font-weight="700" fill="#FE428E" letter-spacing="0.8">LIVE TELEMETRY</text>
-  <text x="444" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B">{escape(now_ist)}</text>
+  <!-- Vertical Divider -->
+  <line x1="444" y1="18" x2="444" y2="194" stroke="#21262d" stroke-width="1"/>
 
-  <!-- 4 Metric Boxes -->
-  <g transform="translate(30, 56)">
-    <rect x="0" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
-    <text x="49" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#FE428E">{escape(display_contribs)}</text>
-    <text x="49" y="50" text-anchor="middle" class="sans" font-size="10.5" fill="#A9FEF7">Contributions</text>
+  <!-- Left Column: Metrics -->
+  <text x="24" y="32" class="sans" font-size="13" font-weight="600" fill="#58a6ff">GitHub Overview</text>
+  <text x="420" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#8b949e">Updated {escape(now_ist)}</text>
 
-    <rect x="106" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
-    <text x="155" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#F8D847">{escape(streak['current_streak'])}d</text>
-    <text x="155" y="50" text-anchor="middle" class="sans" font-size="10.5" fill="#A9FEF7">Day Streak</text>
+  <g transform="translate(24, 48)">
+    <rect x="0" y="0" width="93" height="68" rx="6" fill="#161b22" stroke="#21262d"/>
+    <text x="46.5" y="32" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#e6edf3">{escape(display_contribs)}</text>
+    <text x="46.5" y="52" text-anchor="middle" class="sans" font-size="10.5" fill="#8b949e">Contributions</text>
 
-    <rect x="212" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
-    <text x="261" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#00E5FF">{repo_count}</text>
-    <text x="261" y="50" text-anchor="middle" class="sans" font-size="10.5" fill="#A9FEF7">Public Repos</text>
+    <rect x="101" y="0" width="93" height="68" rx="6" fill="#161b22" stroke="#21262d"/>
+    <text x="147.5" y="32" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#e6edf3">{escape(streak['current_streak'])}d</text>
+    <text x="147.5" y="52" text-anchor="middle" class="sans" font-size="10.5" fill="#8b949e">Peak Streak</text>
 
-    <rect x="318" y="0" width="98" height="68" rx="8" fill="#1a192e" stroke="#2d2b4e"/>
-    <text x="367" y="30" text-anchor="middle" class="mono" font-size="20" font-weight="800" fill="#00FF9C">{total_stars}</text>
-    <text x="367" y="50" text-anchor="middle" class="sans" font-size="10.5" fill="#A9FEF7">Total Stars</text>
+    <rect x="202" y="0" width="93" height="68" rx="6" fill="#161b22" stroke="#21262d"/>
+    <text x="248.5" y="32" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#e6edf3">{repo_count}</text>
+    <text x="248.5" y="52" text-anchor="middle" class="sans" font-size="10.5" fill="#8b949e">Public Repos</text>
+
+    <rect x="303" y="0" width="93" height="68" rx="6" fill="#161b22" stroke="#21262d"/>
+    <text x="349.5" y="32" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#e6edf3">{total_stars}</text>
+    <text x="349.5" y="52" text-anchor="middle" class="sans" font-size="10.5" fill="#8b949e">Stars</text>
   </g>
 
-  <!-- Repo Language Mix Bar -->
-  <text x="34" y="147" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">PRIMARY LANGUAGES ACROSS PUBLIC REPOS</text>
+  <text x="24" y="140" class="sans" font-size="11" font-weight="600" fill="#8b949e">Primary Languages (Public Repositories)</text>
   <g clip-path="url(#langBarClip)">
     {"".join(bar_segments)}
   </g>
   {"".join(legend_items)}
 
-  <!-- Right Panel: Active Build Pulse -->
-  <rect x="484" y="14" width="462" height="194" rx="10" fill="#141321" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1"/>
-  <circle cx="504" cy="34" r="4.5" fill="#00E5FF" class="live-dot"/>
-  <text x="517" y="38" class="mono" font-size="11.5" font-weight="700" fill="#00E5FF" letter-spacing="0.8">RECENT BUILD PULSE</text>
-  <text x="928" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B">github.com/{escape(USERNAME)}</text>
+  <!-- Right Column: Recent Activity -->
+  <text x="468" y="32" class="sans" font-size="13" font-weight="600" fill="#58a6ff">Recent Repositories</text>
+  <text x="936" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#8b949e">@{escape(USERNAME)}</text>
   {"".join(repo_rows)}
 </svg>
 """

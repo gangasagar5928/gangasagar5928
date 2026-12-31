@@ -32,7 +32,7 @@ jobs:
       - name: Generate Streak Stats
         uses: DenverCoder1/github-readme-streak-stats@v1
         with:
-          options: user=${{ github.repository_owner }}&theme=radical&hide_border=true
+          options: user=${{ github.repository_owner }}&background=0D1117&border=2E343B&stroke=21262D&ring=58A6FF&fire=58A6FF&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=58A6FF&sideLabels=8B949E&dates=8B949E
           path: profile/streak.svg
 
       - name: Guard Against Streak Regression
