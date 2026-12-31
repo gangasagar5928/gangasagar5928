@@ -21,7 +21,7 @@
 
   <g transform="translate(24, 48)">
     <rect x="0" y="0" width="93" height="68" rx="6" fill="#161b22" stroke="#21262d"/>
-    <text x="46.5" y="32" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#e6edf3">2,584</text>
+    <text x="46.5" y="32" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#e6edf3">2,585</text>
     <text x="46.5" y="52" text-anchor="middle" class="sans" font-size="10.5" fill="#8b949e">Contributions</text>
 
     <rect x="101" y="0" width="93" height="68" rx="6" fill="#161b22" stroke="#21262d"/>
