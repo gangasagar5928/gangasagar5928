@@ -17,7 +17,7 @@
 
   <!-- Left Column: Metrics -->
   <text x="24" y="32" class="sans" font-size="13" font-weight="600" fill="#58a6ff">GitHub Overview</text>
-  <text x="420" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#8b949e">Updated 01 Jan 2027</text>
+  <text x="420" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#8b949e">Updated 02 Jan 2027</text>
 
   <g transform="translate(24, 48)">
     <rect x="0" y="0" width="93" height="68" rx="6" fill="#161b22" stroke="#21262d"/>
